@@ -1,0 +1,25 @@
+<?php
+return [
+ 'required'=>':attribute wajib diisi.',
+ 'required_if'=>':attribute wajib diisi untuk pilihan ini.',
+ 'string'=>':attribute harus berupa teks.',
+ 'integer'=>':attribute harus berupa bilangan bulat.',
+ 'numeric'=>':attribute harus berupa angka.',
+ 'boolean'=>':attribute tidak valid.',
+ 'in'=>':attribute tidak sesuai pilihan.',
+ 'unique'=>':attribute sudah digunakan.',
+ 'exists'=>':attribute tidak ditemukan.',
+ 'date'=>':attribute bukan tanggal yang valid.',
+ 'date_format'=>'Format :attribute tidak sesuai.',
+ 'after_or_equal'=>':attribute tidak boleh sebelum tanggal awal.',
+ 'alpha_dash'=>':attribute hanya boleh berisi huruf, angka, garis bawah, atau tanda hubung.',
+ 'confirmed'=>'Konfirmasi :attribute tidak sama.',
+ 'current_password'=>'Password lama tidak sesuai.',
+ 'min'=>['string'=>':attribute minimal :min karakter.','numeric'=>':attribute minimal :min.','file'=>':attribute terlalu kecil.','array'=>':attribute minimal :min pilihan.'],
+ 'max'=>['string'=>':attribute maksimal :max karakter.','numeric'=>':attribute maksimal :max.','file'=>':attribute maksimal :max KB.','array'=>':attribute maksimal :max pilihan.'],
+ 'between'=>['numeric'=>':attribute harus antara :min dan :max.','string'=>':attribute harus antara :min dan :max karakter.'],
+ 'mimes'=>':attribute harus berjenis :values.',
+ 'file'=>':attribute harus berupa file.',
+ 'regex'=>'Format :attribute tidak valid.',
+ 'attributes'=>['login_id'=>'ID login','password'=>'password','name'=>'nama','position'=>'jabatan','date'=>'tanggal','end_date'=>'tanggal akhir','shift_id'=>'shift','user_id'=>'karyawan','current_password'=>'password lama','reason'=>'alasan','attachment'=>'lampiran','proposed_in'=>'usulan jam masuk','proposed_out'=>'usulan jam pulang','check_in'=>'jam masuk','check_out'=>'jam pulang','simulation_distance'=>'jarak simulasi','latitude'=>'latitude','longitude'=>'longitude','accuracy'=>'akurasi','from'=>'tanggal awal','to'=>'tanggal akhir','title'=>'judul','message'=>'pesan']
+];

@@ -1,0 +1,11 @@
+/vendor
+/node_modules
+/.env
+/bootstrap/cache/*.php
+/storage/logs/*.log
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/cache/data/*
+/.phpunit.result.cache

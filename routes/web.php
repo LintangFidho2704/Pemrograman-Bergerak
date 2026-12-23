@@ -1,0 +1,50 @@
+<?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\{AuthController as Auth,CrewController as Crew,AdminController as Admin};
+Route::get('/',fn()=>view('auth.splash'))->name('splash');
+Route::middleware('guest')->group(function(){
+    Route::get('/login',[Auth::class,'show'])->name('login');
+    Route::post('/login',[Auth::class,'login'])->middleware('throttle:10,1')->name('login.submit');
+});
+Route::middleware(['auth','role'])->group(function(){
+    Route::get('/home',[Auth::class,'home'])->name('home');
+    Route::post('/logout',[Auth::class,'logout'])->name('logout');
+    Route::get('/profil',[Auth::class,'profile'])->name('profile');
+    Route::post('/profil/password',[Auth::class,'password'])->name('password.update');
+    Route::get('/notifikasi',[Auth::class,'notices'])->name('notifications');
+    Route::post('/notifikasi/baca',[Auth::class,'readNotices'])->name('notifications.read');
+    Route::get('/lampiran/{id}',[Crew::class,'attachment'])->whereNumber('id')->name('attachment');
+});
+Route::middleware(['auth','role:crew'])->prefix('crew')->name('crew.')->group(function(){
+    Route::get('/',[Crew::class,'home'])->name('home');
+    Route::get('/jadwal',[Crew::class,'schedule'])->name('schedule');
+    Route::post('/check-in',[Crew::class,'checkIn'])->name('checkin');
+    Route::post('/check-out',[Crew::class,'checkOut'])->name('checkout');
+    Route::get('/rekap',[Crew::class,'recap'])->name('recap');
+    Route::get('/pengajuan',[Crew::class,'requests'])->name('requests');
+    Route::post('/pengajuan',[Crew::class,'submitRequest'])->name('requests.store');
+    Route::post('/pengajuan/{id}/batal',[Crew::class,'cancel'])->whereNumber('id')->name('requests.cancel');
+});
+Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group(function(){
+    Route::get('/',[Admin::class,'home'])->name('home');
+    Route::get('/karyawan',[Admin::class,'employees'])->name('employees');
+    Route::get('/karyawan/form/{id?}',[Admin::class,'employeeForm'])->whereNumber('id')->name('employees.form');
+    Route::post('/karyawan/form/{id?}',[Admin::class,'saveEmployee'])->whereNumber('id')->name('employees.save');
+    Route::post('/karyawan/{id}/reset',[Admin::class,'resetPassword'])->whereNumber('id')->name('employees.reset');
+    Route::get('/jadwal',[Admin::class,'schedule'])->name('schedules');
+    Route::get('/jadwal/form/{id?}',[Admin::class,'scheduleForm'])->whereNumber('id')->name('schedules.form');
+    Route::post('/jadwal/form/{id?}',[Admin::class,'saveSchedule'])->whereNumber('id')->name('schedules.save');
+    Route::get('/shift',[Admin::class,'shifts'])->name('shifts');
+    Route::post('/shift/{id?}',[Admin::class,'saveShift'])->whereNumber('id')->name('shifts.save');
+    Route::get('/presensi',[Admin::class,'monitoring'])->name('monitoring');
+    Route::post('/presensi/{id}/koreksi',[Admin::class,'correct'])->whereNumber('id')->name('correct');
+    Route::get('/pengajuan',[Admin::class,'requests'])->name('requests');
+    Route::post('/pengajuan/{id}',[Admin::class,'decide'])->whereNumber('id')->name('decide');
+    Route::get('/laporan',[Admin::class,'report'])->name('report');
+    Route::get('/pengaturan',[Admin::class,'settings'])->name('settings');
+    Route::post('/pengaturan',[Admin::class,'saveSettings'])->name('settings.save');
+    Route::get('/pengumuman',[Admin::class,'announcements'])->name('announcements');
+    Route::post('/pengumuman',[Admin::class,'announce'])->name('announce');
+    Route::get('/aktivitas',[Admin::class,'activity'])->name('activity');
+    Route::get('/lainnya',[Admin::class,'more'])->name('more');
+});

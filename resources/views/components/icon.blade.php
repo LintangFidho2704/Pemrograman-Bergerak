@@ -1,0 +1,37 @@
+@props(['name','size'=>20])
+@php
+$paths=[
+'home'=>'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/>',
+'calendar'=>'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+'clipboard'=>'<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6M9 19h4"/>',
+'user'=>'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+'users'=>'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+'file-text'=>'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+'more'=>'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+'store'=>'<path d="M3 9h18l-2-5H5zM4 9v11h16V9M9 20v-6h6v6M3 9v3a2 2 0 0 0 4 0V9m0 3a2 2 0 0 0 4 0V9m0 3a2 2 0 0 0 4 0V9m0 3a2 2 0 0 0 4 0V9"/>',
+'lock'=>'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/>',
+'eye'=>'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+'arrow-right'=>'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+'chevron-left'=>'<path d="m15 18-6-6 6-6"/>','chevron-right'=>'<path d="m9 18 6-6-6-6"/>',
+'chevron-up'=>'<path d="m6 15 6-6 6 6"/>','chevron-down'=>'<path d="m6 9 6 6 6-6"/>',
+'clock'=>'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+'log-in'=>'<path d="M10 17l5-5-5-5m5 5H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>',
+'log-out'=>'<path d="m15 17 5-5-5-5m5 5H9M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/>',
+'map-pin'=>'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+'check-circle'=>'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+'alert-circle'=>'<circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/>',
+'bell'=>'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+'settings'=>'<circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-3 1-3-1-2 4 3 2v3l-3 2 2 4 3-1 3 1 1 3h4l1-3 3-1 3 1 2-4-3-2v-3l3-2-2-4-3 1-3-1-1-3z"/>',
+'plus'=>'<path d="M12 5v14M5 12h14"/>','minus'=>'<path d="M5 12h14"/>',
+'search'=>'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+'download'=>'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+'printer'=>'<path d="M6 9V3h12v6M6 18H3v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7h-3"/><path d="M6 14h12v8H6z"/>',
+'edit'=>'<path d="m14 4 6 6M4 20l5-1L21 7l-5-5L4 14z"/>',
+'history'=>'<path d="M3 12A9 9 0 1 1 12 21M3 5v7h7M12 7v5l4 2"/>',
+'megaphone'=>'<path d="m3 11 16-6v14L3 13zm4 3 2 7h4l-2-5M21 10v4"/>',
+'check'=>'<path d="m5 12 4 4L19 6"/>',
+'calendar-x'=>'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 3 6 5m0-5-6 5"/>',
+'id-card'=>'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17c0-3 6-3 6 0m3-6h4m-4 4h4M12 3v4"/>',
+];
+@endphp
+<svg aria-hidden="true" width="{{$size}}" height="{{$size}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">{!! $paths[$name]??$paths['check'] !!}</svg>
